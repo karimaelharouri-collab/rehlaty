@@ -1,0 +1,698 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<meta name="theme-color" content="#161B2E" id="themeColorMeta">
+<title>رحلتي | My Journey</title>
+<link rel="icon" id="favicon" href="">
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Tajawal:wght@300;400;500;700;900&display=swap');
+
+:root{
+  --night:#161B2E; --dawn-card:#232B4A; --dawn-card-2:#2C3559;
+  --gold:#C9963C; --green:#4F8A6D; --cream:#EDE8DA; --muted:#8890B0;
+  --danger:#C25450; --shadow: rgba(0,0,0,0.25);
+}
+body.light{
+  --night:#F7F3EA; --dawn-card:#FFFFFF; --dawn-card-2:#F0EAD9;
+  --gold:#B9832F; --green:#3F7359; --cream:#2B2A25; --muted:#8A8370;
+  --shadow: rgba(150,130,90,0.18);
+}
+*{box-sizing:border-box;}
+body{ margin:0; font-family:'Tajawal',sans-serif; background:var(--night); color:var(--cream); direction:rtl; min-height:100vh; transition:background .3s ease, color .3s ease; }
+.display{ font-family:'Amiri',serif; }
+.wrap{ max-width:640px; margin:0 auto; padding:20px 16px 90px; }
+.card{ background:var(--dawn-card); border:1px solid rgba(128,128,128,0.08); border-radius:18px; padding:18px; margin-bottom:16px; box-shadow:0 4px 18px var(--shadow); animation:fadeUp .35s ease; }
+.row-between{ display:flex; align-items:center; justify-content:space-between; }
+.muted{ color:var(--muted); }
+button{ font-family:inherit; cursor:pointer; border:none; background:none; color:inherit; }
+.btn{ transition:transform .12s ease; }
+.btn:active{ transform:scale(0.95); }
+input, textarea, select{ font-family:inherit; background:var(--dawn-card-2); color:var(--cream); border:none; border-radius:10px; padding:10px 12px; font-size:14px; width:100%; }
+input:focus, textarea:focus, button:focus-visible{ outline:2px solid var(--gold); outline-offset:2px; }
+.toggle-row{ width:100%; display:flex; align-items:center; justify-content:space-between; background:var(--dawn-card-2); border-radius:10px; padding:12px 16px; margin-bottom:8px; font-size:15px; }
+.dot{ width:24px; height:24px; border-radius:50%; border:1px solid var(--muted); display:flex; align-items:center; justify-content:center; flex-shrink:0; transition:background .2s ease; }
+.dot.on{ background:var(--green); border:none; animation:pop .25s ease; }
+.pillar-title{ display:flex; align-items:center; gap:8px; margin-bottom:14px; font-size:18px; }
+.progress-bars{ display:flex; gap:6px; }
+.progress-bar{ width:20px; height:8px; border-radius:99px; background:rgba(128,128,128,0.18); transition:background .3s ease; }
+.progress-bar.on{ background:var(--green); }
+
+@keyframes fadeUp{ from{opacity:0; transform:translateY(8px);} to{opacity:1; transform:translateY(0);} }
+@keyframes pop{ 0%{transform:scale(0.6);} 60%{transform:scale(1.15);} 100%{transform:scale(1);} }
+@media (prefers-reduced-motion: reduce){ *{ animation:none !important; transition:none !important; } }
+
+/* Splash */
+#splash{ position:fixed; inset:0; background:var(--night); display:flex; flex-direction:column; align-items:center; justify-content:center; z-index:999; gap:14px; }
+#splash svg{ width:84px; height:84px; }
+#splash h1{ font-size:26px; margin:0; }
+#splash p{ color:var(--muted); margin:0; font-size:14px; }
+#splash button{ margin-top:14px; background:var(--gold); color:var(--night); padding:12px 30px; border-radius:999px; font-size:15px; font-weight:700; }
+
+/* Header */
+.app-header{ display:flex; align-items:center; justify-content:space-between; margin-bottom:14px; }
+.app-title{ display:flex; align-items:center; gap:10px; }
+.app-title svg{ width:32px; height:32px; }
+.streak-chip{ display:flex; align-items:center; gap:6px; background:var(--dawn-card-2); padding:6px 12px; border-radius:999px; font-size:13px; }
+.theme-toggle{ width:38px; height:38px; border-radius:10px; background:var(--dawn-card-2); display:flex; align-items:center; justify-content:center; font-size:17px; }
+
+/* Date nav */
+.date-nav{ display:flex; align-items:center; justify-content:space-between; margin-bottom:14px; }
+.nav-btn{ width:36px; height:36px; border-radius:10px; background:var(--dawn-card-2); display:flex; align-items:center; justify-content:center; font-size:18px; }
+.nav-btn:disabled{ opacity:0.3; }
+.today-link{ font-size:12px; color:var(--gold); }
+
+/* Bottom nav */
+.bottom-nav{ position:fixed; bottom:0; left:0; right:0; background:var(--dawn-card); border-top:1px solid rgba(128,128,128,0.12); display:flex; justify-content:space-around; padding:8px 4px calc(8px + env(safe-area-inset-bottom)); z-index:50; }
+.nav-item{ display:flex; flex-direction:column; align-items:center; gap:2px; font-size:10px; color:var(--muted); padding:4px 8px; border-radius:10px; }
+.nav-item.active{ color:var(--gold); }
+.nav-item span.icon{ font-size:19px; }
+
+/* Misc components */
+.mini-count{ font-size:12px; color:var(--muted); }
+.subject-row{ display:flex; align-items:center; justify-content:space-between; background:var(--dawn-card-2); border-radius:10px; padding:10px 12px; margin-bottom:8px; }
+.subject-left{ display:flex; align-items:center; gap:8px; }
+.check{ width:20px; height:20px; border-radius:5px; border:1px solid var(--muted); display:flex; align-items:center; justify-content:center; }
+.check.done{ background:var(--green); border:none; }
+.done-text{ text-decoration:line-through; color:var(--muted); }
+.add-row{ display:flex; gap:8px; margin-bottom:12px; }
+.add-btn{ background:var(--green); color:var(--night); border-radius:10px; padding:0 16px; font-size:20px; }
+.remove-btn{ color:var(--muted); font-size:16px; padding:2px; }
+.counter-row{ display:flex; align-items:center; justify-content:space-between; background:var(--dawn-card-2); border-radius:10px; padding:10px 14px; }
+.counter-btn{ width:32px; height:32px; border-radius:8px; background:var(--dawn-card); font-size:18px; display:flex; align-items:center; justify-content:center; }
+.counter-val{ font-size:18px; font-weight:700; min-width:40px; text-align:center; }
+.khushoo-btn{ width:34px; height:34px; border-radius:8px; background:var(--dawn-card-2); font-size:14px; }
+.khushoo-btn.active{ background:var(--gold); color:var(--night); }
+.week-bars{ display:flex; align-items:flex-end; justify-content:space-between; gap:5px; height:80px; }
+.week-col{ flex:1; display:flex; flex-direction:column; align-items:center; gap:4px; height:100%; justify-content:flex-end; }
+.week-fill{ width:100%; border-radius:4px 4px 0 0; }
+.stat-grid{ display:grid; grid-template-columns:1fr 1fr; gap:10px; }
+.stat-box{ background:var(--dawn-card-2); border-radius:12px; padding:14px; text-align:center; }
+.stat-box .num{ font-size:24px; font-weight:900; color:var(--gold); }
+.stat-box .lbl{ font-size:12px; color:var(--muted); margin-top:2px; }
+
+/* Calendar */
+.cal-grid{ display:grid; grid-template-columns:repeat(7,1fr); gap:5px; }
+.cal-weekday{ text-align:center; font-size:11px; color:var(--muted); padding-bottom:4px; }
+.cal-day{ aspect-ratio:1; border-radius:9px; display:flex; align-items:center; justify-content:center; font-size:12px; background:rgba(128,128,128,0.08); }
+.cal-day.empty{ background:none; }
+.cal-day.today-marker{ box-shadow:inset 0 0 0 2px var(--gold); }
+
+/* Badges */
+.badge-grid{ display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+.badge{ background:var(--dawn-card-2); border-radius:14px; padding:16px 10px; text-align:center; opacity:0.35; }
+.badge.unlocked{ opacity:1; }
+.badge .icon{ font-size:30px; display:block; margin-bottom:6px; }
+.badge .title{ font-size:12px; }
+
+/* Pomodoro */
+.pomo-circle{ width:150px; height:150px; border-radius:50%; border:6px solid var(--dawn-card-2); display:flex; align-items:center; justify-content:center; margin:0 auto 16px; font-size:30px; font-weight:800; position:relative; }
+.pomo-mode{ text-align:center; font-size:13px; color:var(--muted); margin-bottom:4px; }
+.pomo-controls{ display:flex; gap:10px; justify-content:center; margin-top:14px; }
+.pomo-btn{ background:var(--gold); color:var(--night); padding:10px 22px; border-radius:999px; font-weight:700; font-size:14px; }
+.pomo-btn.secondary{ background:var(--dawn-card-2); color:var(--cream); }
+
+/* Reminder rows */
+.reminder-row{ display:flex; align-items:center; justify-content:space-between; background:var(--dawn-card-2); border-radius:10px; padding:10px 12px; margin-bottom:8px; }
+.switch{ width:40px; height:22px; border-radius:99px; background:rgba(128,128,128,0.3); position:relative; flex-shrink:0; }
+.switch.on{ background:var(--green); }
+.switch .knob{ width:18px; height:18px; border-radius:50%; background:#fff; position:absolute; top:2px; right:2px; transition:right .2s ease; }
+.switch.on .knob{ right:20px; }
+
+.toast{ position:fixed; bottom:80px; left:50%; transform:translateX(-50%); background:var(--dawn-card-2); color:var(--cream); padding:10px 18px; border-radius:999px; font-size:13px; z-index:200; box-shadow:0 4px 14px var(--shadow); animation:fadeUp .3s ease; }
+.settings-btn{ width:100%; background:var(--dawn-card-2); border-radius:10px; padding:12px; margin-bottom:10px; font-size:14px; text-align:center; }
+.settings-btn.danger{ color:var(--danger); }
+</style>
+</head>
+<body>
+
+<div id="splash">
+  <svg viewBox="0 0 100 100"><rect width="100" height="100" rx="22" fill="#161B2E"/><path d="M62 20a30 30 0 1 0 18 46A24 24 0 1 1 62 20Z" fill="#C9963C"/><circle cx="72" cy="30" r="4" fill="#EDE8DA"/></svg>
+  <h1 class="display" style="color:#EDE8DA;">رحلتي | My Journey</h1>
+  <p style="color:#8890B0;">الصلاة، الدراسة، الرياضة، وتطوير الذات - في رحلة واحدة</p>
+  <button id="splashBtn">ابدأ الرحلة</button>
+</div>
+
+<div class="wrap" id="app" style="display:none;"></div>
+
+<div class="bottom-nav" id="bottomNav"></div>
+
+<script>
+/* ---------- constants ---------- */
+const WEEKDAYS_AR = ["الأحد","الاثنين","الثلاثاء","الأربعاء","الخميس","الجمعة","السبت"];
+const MONTHS_AR = ["يناير","فبراير","مارس","أبريل","مايو","يونيو","يوليو","أغسطس","سبتمبر","أكتوبر","نوفمبر","ديسمبر"];
+const PRAYERS = [["fajr","الفجر"],["dhuhr","الظهر"],["asr","العصر"],["maghrib","المغرب"],["isha","العشاء"]];
+const TASKS = [
+  ["wake","الاستيقاظ 3:40"],["morningAdhkar","أذكار الصباح"],["eveningAdhkar","أذكار المساء"],
+  ["quranTask","سورة البقرة"],["breakfast","فطور"],["english","تعلم الإنجليزية"],
+  ["water","شرب ماء"],["healthyFood","أكل شيء مفيد"],["reflection","راحة / تأمل"]
+];
+const TOTAL_PILLARS = 5;
+const BADGES = [
+  {id:'first', icon:'🌱', title:'أول يوم مكتمل', test:s=>s.completedDays>=1},
+  {id:'week', icon:'🔥', title:'أسبوع كامل', test:s=>s.maxStreak>=7},
+  {id:'month', icon:'🏆', title:'شهر كامل', test:s=>s.maxStreak>=30},
+  {id:'quran', icon:'📖', title:'50 صفحة قرآن', test:s=>s.totalQuranPages>=50},
+  {id:'adhkar', icon:'📿', title:'100 ذكر', test:s=>s.totalAdhkar>=100},
+  {id:'pomo', icon:'⏱️', title:'20 جلسة مذاكرة', test:s=>s.totalPomodoro>=20},
+  {id:'sport', icon:'💪', title:'10 أيام رياضة', test:s=>s.totalSportDays>=10},
+  {id:'perfect3', icon:'✨', title:'3 أيام متتالية مثالية', test:s=>s.maxStreak>=3},
+];
+
+/* ---------- storage helpers ---------- */
+function todayKey(d){ return d.toISOString().slice(0,10); }
+function keyToDate(k){ return new Date(k+'T00:00:00'); }
+function emptyDay(){
+  const tasks={}; TASKS.forEach(([k])=>tasks[k]=false);
+  return {
+    prayer:{fajr:false,dhuhr:false,asr:false,maghrib:false,isha:false,khushoo:3,learned:""},
+    tasks, study:{subjects:[],pomodoroSessions:0},
+    sport:{done:false,type:""}, selfdev:{done:false,note:""},
+    rest:{nap:false,sleptOnTime:false}, quran:{pages:0}, adhkar:{count:0}, dailyGoal:""
+  };
+}
+function loadJSON(key, fallback){ try{ const v = localStorage.getItem(key); return v ? JSON.parse(v) : fallback; }catch(e){ return fallback; } }
+function saveJSON(key, val){ try{ localStorage.setItem(key, JSON.stringify(val)); }catch(e){} }
+
+let allDays = loadJSON('rehlaty-days', {});
+let weeklyGoal = loadJSON('rehlaty-weekly-goal', "");
+let reminders = loadJSON('rehlaty-reminders', []);
+let theme = loadJSON('rehlaty-theme', 'dark');
+let activeTab = 'today';
+let viewKey = todayKey(new Date());
+let calYear = new Date().getFullYear();
+let calMonth = new Date().getMonth();
+let firedThisMinute = {};
+
+function getDay(key){
+  if(!allDays[key]) allDays[key]=emptyDay();
+  const d = allDays[key];
+  if(!d.tasks){ const t={}; TASKS.forEach(([k])=>t[k]=false); d.tasks=t; }
+  if(!d.quran) d.quran={pages:0};
+  if(!d.adhkar) d.adhkar={count:0};
+  if(d.study.pomodoroSessions===undefined) d.study.pomodoroSessions=0;
+  if(d.dailyGoal===undefined) d.dailyGoal="";
+  return d;
+}
+function updateDay(key, mutator){ allDays[key]=mutator(getDay(key)); saveJSON('rehlaty-days', allDays); render(); }
+
+function allPrayersDone(day){ return PRAYERS.every(([k])=>day.prayer[k]); }
+function pillarsCompleted(day){
+  if(!day) return 0;
+  let c=0;
+  if(allPrayersDone(day)) c++;
+  if(day.study.subjects.length>0 && day.study.subjects.every(s=>s.done)) c++;
+  if(day.sport.done) c++;
+  if(day.selfdev.done) c++;
+  if(day.rest.nap && day.rest.sleptOnTime) c++;
+  return c;
+}
+function tasksCompleted(day){ return TASKS.filter(([k])=>day.tasks[k]).length; }
+
+function computeMaxStreakAndCurrent(){
+  const keys = Object.keys(allDays).sort();
+  let current=0, max=0, cursor=new Date();
+  while(true){
+    const k = todayKey(cursor);
+    if(pillarsCompleted(allDays[k])===TOTAL_PILLARS){ current++; cursor.setDate(cursor.getDate()-1); }
+    else break;
+  }
+  // max streak scan across all recorded days
+  let streak=0;
+  const sortedDates = keys.map(k=>keyToDate(k)).sort((a,b)=>a-b);
+  for(let i=0;i<sortedDates.length;i++){
+    const k = todayKey(sortedDates[i]);
+    if(pillarsCompleted(allDays[k])===TOTAL_PILLARS){
+      streak++;
+      max=Math.max(max,streak);
+    } else streak=0;
+  }
+  return {current, max: Math.max(max, current)};
+}
+function aggregateStats(){
+  let totalQuranPages=0, totalAdhkar=0, totalPomodoro=0, totalSportDays=0, completedDays=0;
+  Object.values(allDays).forEach(d=>{
+    totalQuranPages += (d.quran?.pages||0);
+    totalAdhkar += (d.adhkar?.count||0);
+    totalPomodoro += (d.study?.pomodoroSessions||0);
+    if(d.sport?.done) totalSportDays++;
+    if(pillarsCompleted(d)===TOTAL_PILLARS) completedDays++;
+  });
+  const {current, max} = computeMaxStreakAndCurrent();
+  return {totalQuranPages, totalAdhkar, totalPomodoro, totalSportDays, completedDays, currentStreak:current, maxStreak:max};
+}
+
+function escapeHtml(str){ const d=document.createElement('div'); d.innerText = str||''; return d.innerHTML; }
+
+/* ---------- theme ---------- */
+function applyTheme(){
+  document.body.classList.toggle('light', theme==='light');
+  document.getElementById('themeColorMeta').setAttribute('content', theme==='light' ? '#F7F3EA' : '#161B2E');
+}
+function toggleTheme(){ theme = theme==='dark' ? 'light' : 'dark'; saveJSON('rehlaty-theme', theme); applyTheme(); render(); }
+
+/* ---------- navigation ---------- */
+function setTab(t){ activeTab=t; render(); }
+function goPrevDay(){ const d=keyToDate(viewKey); d.setDate(d.getDate()-1); viewKey=todayKey(d); render(); }
+function goNextDay(){ const d=keyToDate(viewKey); d.setDate(d.getDate()+1); const t=todayKey(new Date()); if(todayKey(d)<=t){ viewKey=todayKey(d); render(); } }
+function goToday(){ viewKey=todayKey(new Date()); render(); }
+function jumpTo(k){ viewKey=k; activeTab='today'; render(); }
+
+/* ---------- field updaters ---------- */
+function togglePrayer(k){ updateDay(viewKey, d=>({...d, prayer:{...d.prayer,[k]:!d.prayer[k]}})); }
+function toggleTask(k){ updateDay(viewKey, d=>({...d, tasks:{...d.tasks,[k]:!d.tasks[k]}})); }
+function setKhushoo(n){ updateDay(viewKey, d=>({...d, prayer:{...d.prayer, khushoo:n}})); }
+function setLearned(v){ updateDay(viewKey, d=>({...d, prayer:{...d.prayer, learned:v}})); }
+function addSubject(){
+  const input = document.getElementById('newSubjectInput'); const val=(input.value||'').trim(); if(!val) return;
+  updateDay(viewKey, d=>({...d, study:{...d.study, subjects:[...d.study.subjects,{name:val,done:false}]}}));
+}
+function toggleSubject(i){ updateDay(viewKey, d=>({...d, study:{...d.study, subjects:d.study.subjects.map((s,idx)=>idx===i?{...s,done:!s.done}:s)}})); }
+function removeSubject(i){ updateDay(viewKey, d=>({...d, study:{...d.study, subjects:d.study.subjects.filter((_,idx)=>idx!==i)}})); }
+function toggleSport(){ updateDay(viewKey, d=>({...d, sport:{...d.sport, done:!d.sport.done}})); }
+function setSportType(v){ updateDay(viewKey, d=>({...d, sport:{...d.sport, type:v}})); }
+function toggleSelfdev(){ updateDay(viewKey, d=>({...d, selfdev:{...d.selfdev, done:!d.selfdev.done}})); }
+function setSelfdevNote(v){ updateDay(viewKey, d=>({...d, selfdev:{...d.selfdev, note:v}})); }
+function toggleNap(){ updateDay(viewKey, d=>({...d, rest:{...d.rest, nap:!d.rest.nap}})); }
+function toggleSleptOnTime(){ updateDay(viewKey, d=>({...d, rest:{...d.rest, sleptOnTime:!d.rest.sleptOnTime}})); }
+function setDailyGoal(v){ updateDay(viewKey, d=>({...d, dailyGoal:v})); }
+function changeQuran(delta){ updateDay(viewKey, d=>({...d, quran:{pages:Math.max(0,(d.quran.pages||0)+delta)}})); }
+function changeAdhkar(delta){ updateDay(viewKey, d=>({...d, adhkar:{count:Math.max(0,(d.adhkar.count||0)+delta)}})); }
+function resetDay(){ if(confirm('متأكد تبي تصفر بيانات هذا اليوم؟')){ allDays[viewKey]=emptyDay(); saveJSON('rehlaty-days', allDays); render(); } }
+function setWeeklyGoal(v){ weeklyGoal=v; saveJSON('rehlaty-weekly-goal', weeklyGoal); }
+
+/* ---------- calendar nav ---------- */
+function calPrev(){ calMonth--; if(calMonth<0){calMonth=11; calYear--;} render(); }
+function calNext(){ calMonth++; if(calMonth>11){calMonth=0; calYear++;} render(); }
+
+/* ---------- pomodoro ---------- */
+let pomo = { running:false, mode:'work', secondsLeft:25*60, timerId:null };
+function pomoToggle(){
+  if(pomo.running){ clearInterval(pomo.timerId); pomo.running=false; }
+  else{
+    pomo.running=true;
+    pomo.timerId=setInterval(()=>{
+      pomo.secondsLeft--;
+      if(pomo.secondsLeft<=0){
+        if(pomo.mode==='work'){
+          updateDay(todayKey(new Date()), d=>({...d, study:{...d.study, pomodoroSessions:(d.study.pomodoroSessions||0)+1}}));
+          pomo.mode='break'; pomo.secondsLeft=5*60;
+          notifyUser('انتهت جلسة المذاكرة! خذ راحة 5 دقائق ☕');
+        } else {
+          pomo.mode='work'; pomo.secondsLeft=25*60;
+          notifyUser('خلصت الراحة، رجعنا نذاكر 💪');
+        }
+      }
+      renderPomodoroOnly();
+    },1000);
+  }
+  render();
+}
+function pomoReset(){ clearInterval(pomo.timerId); pomo={running:false, mode:'work', secondsLeft:25*60, timerId:null}; render(); }
+function renderPomodoroOnly(){
+  const el = document.getElementById('pomoTime');
+  if(el){ el.textContent = formatTime(pomo.secondsLeft); }
+}
+function formatTime(s){ const m=Math.floor(s/60); const sec=s%60; return `${String(m).padStart(2,'0')}:${String(sec).padStart(2,'0')}`; }
+
+/* ---------- reminders ---------- */
+function addReminder(){
+  const label = document.getElementById('reminderLabel').value.trim();
+  const time = document.getElementById('reminderTime').value;
+  if(!label || !time) return;
+  const [h,m] = time.split(':').map(Number);
+  reminders.push({id:Date.now(), label, hour:h, minute:m, enabled:true});
+  saveJSON('rehlaty-reminders', reminders);
+  document.getElementById('reminderLabel').value=''; 
+  render();
+}
+function toggleReminder(id){ reminders = reminders.map(r=>r.id===id?{...r,enabled:!r.enabled}:r); saveJSON('rehlaty-reminders', reminders); render(); }
+function deleteReminder(id){ reminders = reminders.filter(r=>r.id!==id); saveJSON('rehlaty-reminders', reminders); render(); }
+function requestNotifPermission(){
+  if('Notification' in window){ Notification.requestPermission().then(()=>render()); }
+}
+function notifyUser(msg){
+  if('Notification' in window && Notification.permission==='granted'){ new Notification('رحلتي', {body:msg}); }
+  else showToast(msg);
+}
+function showToast(msg){
+  const t=document.createElement('div'); t.className='toast'; t.textContent=msg;
+  document.body.appendChild(t); setTimeout(()=>t.remove(),3500);
+}
+setInterval(()=>{
+  const now=new Date();
+  const hm = now.getHours()+':'+now.getMinutes();
+  reminders.forEach(r=>{
+    if(r.enabled && r.hour===now.getHours() && r.minute===now.getMinutes()){
+      if(firedThisMinute[r.id]!==hm){ firedThisMinute[r.id]=hm; notifyUser(r.label); }
+    }
+  });
+}, 15000);
+
+/* ---------- backup / restore ---------- */
+function exportBackup(){
+  const data = { days:allDays, weeklyGoal, reminders, exportedAt:new Date().toISOString() };
+  const blob = new Blob([JSON.stringify(data,null,2)], {type:'application/json'});
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href=url; a.download=`rehlaty-backup-${todayKey(new Date())}.json`;
+  document.body.appendChild(a); a.click(); a.remove();
+  URL.revokeObjectURL(url);
+}
+function importBackup(evt){
+  const file = evt.target.files[0]; if(!file) return;
+  const reader = new FileReader();
+  reader.onload = e=>{
+    try{
+      const data = JSON.parse(e.target.result);
+      if(data.days) allDays = data.days;
+      if(data.weeklyGoal!==undefined) weeklyGoal = data.weeklyGoal;
+      if(data.reminders) reminders = data.reminders;
+      saveJSON('rehlaty-days', allDays); saveJSON('rehlaty-weekly-goal', weeklyGoal); saveJSON('rehlaty-reminders', reminders);
+      showToast('تم استرجاع النسخة الاحتياطية بنجاح');
+      render();
+    }catch(err){ showToast('تعذر قراءة الملف'); }
+  };
+  reader.readAsText(file);
+}
+function resetAllData(){
+  if(confirm('هذا سيحذف كل بياناتك نهائياً. متأكد؟')){
+    allDays={}; weeklyGoal=""; reminders=[];
+    localStorage.removeItem('rehlaty-days'); localStorage.removeItem('rehlaty-weekly-goal'); localStorage.removeItem('rehlaty-reminders');
+    render();
+  }
+}
+
+/* ---------- render sections ---------- */
+function renderHeader(){
+  const stats = aggregateStats();
+  return `
+    <div class="app-header">
+      <div class="app-title">
+        <svg viewBox="0 0 100 100"><rect width="100" height="100" rx="22" fill="var(--night)"/><path d="M62 20a30 30 0 1 0 18 46A24 24 0 1 1 62 20Z" fill="var(--gold)"/><circle cx="72" cy="30" r="4" fill="var(--cream)"/></svg>
+        <div>
+          <div class="display" style="font-size:20px;">رحلتي</div>
+          <div class="muted" style="font-size:11px; margin-top:-3px;">My Journey</div>
+        </div>
+      </div>
+      <div style="display:flex; align-items:center; gap:8px;">
+        <div class="streak-chip">🔥 ${stats.currentStreak}</div>
+        <button class="theme-toggle btn" onclick="toggleTheme()">${theme==='dark'?'☀️':'🌙'}</button>
+      </div>
+    </div>`;
+}
+
+function renderToday(){
+  const day = getDay(viewKey);
+  const now = new Date();
+  const todayK = todayKey(now);
+  const viewDate = keyToDate(viewKey);
+  const dateLabel = `${viewDate.getDate()} ${MONTHS_AR[viewDate.getMonth()]} ${viewDate.getFullYear()} - ${WEEKDAYS_AR[viewDate.getDay()]}`;
+  const isToday = viewKey===todayK;
+  const completed = pillarsCompleted(day);
+
+  const hour = now.getHours()+now.getMinutes()/60;
+  const frac = Math.max(0, Math.min(1, (hour-5)/(15.5-5)));
+  const arcX = 40+frac*320, arcY = 110-Math.sin(frac*Math.PI)*85;
+
+  const last7=[];
+  for(let i=6;i>=0;i--){ const d=new Date(now); d.setDate(d.getDate()-i); const k=todayKey(d); last7.push({label:WEEKDAYS_AR[d.getDay()].slice(0,3), value:pillarsCompleted(allDays[k]), key:k}); }
+
+  const prayerRows = PRAYERS.map(([k,label])=>`
+    <button class="toggle-row btn" onclick="togglePrayer('${k}')"><span>صلاة ${label}</span><span class="dot ${day.prayer[k]?'on':''}">${day.prayer[k]?'✓':''}</span></button>`).join('');
+  const taskRows = TASKS.map(([k,label])=>`
+    <button class="toggle-row btn" onclick="toggleTask('${k}')"><span>${label}</span><span class="dot ${day.tasks[k]?'on':''}">${day.tasks[k]?'✓':''}</span></button>`).join('');
+  const subjectsHtml = day.study.subjects.length===0 ? `<p class="muted" style="font-size:14px;">لم تضف مواد اليوم بعد</p>` :
+    day.study.subjects.map((s,i)=>`
+      <div class="subject-row"><div class="subject-left"><button class="check ${s.done?'done':''} btn" onclick="toggleSubject(${i})">${s.done?'✓':''}</button><span class="${s.done?'done-text':''}">${escapeHtml(s.name)}</span></div><button class="remove-btn btn" onclick="removeSubject(${i})">✕</button></div>`).join('');
+  const khushooBtns = [1,2,3,4,5].map(n=>`<button class="khushoo-btn btn ${day.prayer.khushoo===n?'active':''}" onclick="setKhushoo(${n})">${n}</button>`).join('');
+  const weekBars = last7.map(d=>`<div class="week-col"><button class="week-fill btn" style="height:${Math.max((d.value/TOTAL_PILLARS)*100,6)}%; background:${d.value===TOTAL_PILLARS?'var(--green)':'var(--gold)'}; opacity:${d.value===0?0.25:1};" onclick="jumpTo('${d.key}')"></button><span class="muted" style="font-size:11px;">${d.label}</span></div>`).join('');
+
+  return `
+    <div class="date-nav">
+      <button class="nav-btn btn" onclick="goPrevDay()">‹</button>
+      <div style="text-align:center;"><p style="margin:0; font-size:14px;">${dateLabel}</p>${!isToday?`<button class="today-link btn" onclick="goToday()">الرجوع لليوم</button>`:''}</div>
+      <button class="nav-btn btn" onclick="goNextDay()" ${isToday?'disabled':''}>›</button>
+    </div>
+
+    <div class="card">
+      <svg viewBox="0 0 360 130" style="width:100%; height:110px;">
+        <path d="M 40 110 Q 200 -10 360 110" fill="none" stroke="rgba(128,128,128,0.18)" stroke-width="2"/>
+        <circle cx="40" cy="110" r="4" fill="var(--muted)"/><circle cx="360" cy="110" r="4" fill="var(--muted)"/>
+        <circle cx="${arcX}" cy="${arcY}" r="7" fill="var(--gold)"/>
+      </svg>
+      <div class="row-between muted" style="font-size:12px; margin-top:-6px;"><span>🌅 الفجر</span><span>☀️ العصر</span></div>
+    </div>
+
+    <div class="card row-between">
+      <span class="muted" style="font-size:14px;">إنجاز اليوم</span>
+      <div class="progress-bars">${Array.from({length:TOTAL_PILLARS}).map((_,i)=>`<div class="progress-bar ${i<completed?'on':''}"></div>`).join('')}</div>
+    </div>
+
+    <div class="card">
+      <p class="muted" style="font-size:13px; margin:0 0 6px;">هدفي اليوم</p>
+      <input type="text" placeholder="اكتب هدفك ليوم..." value="${escapeHtml(day.dailyGoal)}" oninput="setDailyGoal(this.value)">
+    </div>
+
+    <div class="card">
+      <div class="pillar-title"><span>🌅</span><span class="display">الصلوات الخمس</span></div>
+      ${prayerRows}
+      <p class="muted" style="font-size:13px; margin:14px 0 6px;">مستوى الخشوع</p>
+      <div style="display:flex; gap:8px;">${khushooBtns}</div>
+      <textarea rows="2" placeholder="شيء تعلمته اليوم..." style="margin-top:12px;" oninput="setLearned(this.value)">${escapeHtml(day.prayer.learned)}</textarea>
+    </div>
+
+    <div class="card">
+      <div class="pillar-title"><span>📖</span><span class="display">القرآن</span></div>
+      <div class="counter-row"><span>عدد الصفحات اليوم</span><div style="display:flex; align-items:center; gap:10px;">
+        <button class="counter-btn btn" onclick="changeQuran(-1)">−</button><span class="counter-val">${day.quran.pages}</span><button class="counter-btn btn" onclick="changeQuran(1)">+</button>
+      </div></div>
+    </div>
+
+    <div class="card">
+      <div class="pillar-title"><span>📿</span><span class="display">الأذكار</span></div>
+      <div class="counter-row"><span>عدد التسبيحات/الأذكار</span><div style="display:flex; align-items:center; gap:10px;">
+        <button class="counter-btn btn" onclick="changeAdhkar(-1)">−</button><span class="counter-val">${day.adhkar.count}</span><button class="counter-btn btn" onclick="changeAdhkar(1)">+</button>
+      </div></div>
+    </div>
+
+    <div class="card">
+      <div class="row-between"><div class="pillar-title" style="margin-bottom:0;"><span>✅</span><span class="display">مهام اليوم</span></div><span class="mini-count">${tasksCompleted(day)}/${TASKS.length}</span></div>
+      <div style="margin-top:14px;">${taskRows}</div>
+    </div>
+
+    <div class="card">
+      <div class="pillar-title"><span>📖</span><span class="display">المذاكرة</span></div>
+      <div class="add-row"><input type="text" id="newSubjectInput" placeholder="أضف مادة اليوم..." onkeydown="if(event.key==='Enter')addSubject()"><button class="add-btn btn" onclick="addSubject()">+</button></div>
+      ${subjectsHtml}
+    </div>
+
+    <div class="card">
+      <div class="pillar-title"><span>🏋️</span><span class="display">الرياضة</span></div>
+      <button class="toggle-row btn" onclick="toggleSport()"><span>أنجزت تمريني اليوم</span><span class="dot ${day.sport.done?'on':''}">${day.sport.done?'✓':''}</span></button>
+      <input type="text" placeholder="نوع التمرين..." value="${escapeHtml(day.sport.type)}" oninput="setSportType(this.value)">
+    </div>
+
+    <div class="card">
+      <div class="pillar-title"><span>✨</span><span class="display">تطوير الذات</span></div>
+      <button class="toggle-row btn" onclick="toggleSelfdev()"><span>تعلمت شيء جديد اليوم</span><span class="dot ${day.selfdev.done?'on':''}">${day.selfdev.done?'✓':''}</span></button>
+      <textarea rows="2" placeholder="ما الذي تعلمته؟" style="margin-top:12px;" oninput="setSelfdevNote(this.value)">${escapeHtml(day.selfdev.note)}</textarea>
+    </div>
+
+    <div class="card">
+      <div class="pillar-title"><span>😴</span><span class="display">الراحة والنوم</span></div>
+      <button class="toggle-row btn" onclick="toggleNap()"><span>أخذت قيلولة</span><span class="dot ${day.rest.nap?'on':''}">${day.rest.nap?'✓':''}</span></button>
+      <button class="toggle-row btn" onclick="toggleSleptOnTime()" style="margin-bottom:0;"><span>نمت بعد العشاء مباشرة</span><span class="dot ${day.rest.sleptOnTime?'on':''}">${day.rest.sleptOnTime?'✓':''}</span></button>
+    </div>
+
+    <div class="card">
+      <p class="muted" style="font-size:14px; margin-bottom:10px;">آخر 7 أيام</p>
+      <div class="week-bars">${weekBars}</div>
+    </div>
+
+    <button class="settings-btn danger btn" onclick="resetDay()">↺ إعادة تعيين هذا اليوم</button>
+  `;
+}
+
+function renderStats(){
+  const s = aggregateStats();
+  const now = new Date();
+  const last30=[];
+  for(let i=29;i>=0;i--){ const d=new Date(now); d.setDate(d.getDate()-i); const k=todayKey(d); last30.push(pillarsCompleted(allDays[k])); }
+  const monthPct = Math.round((last30.filter(v=>v===TOTAL_PILLARS).length/30)*100);
+  const bars30 = last30.map(v=>`<div style="flex:1; height:${Math.max((v/TOTAL_PILLARS)*100,4)}%; background:${v===TOTAL_PILLARS?'var(--green)':'var(--gold)'}; opacity:${v===0?0.2:1}; border-radius:2px;"></div>`).join('');
+  return `
+    <h2 class="display" style="margin-top:4px;">الإحصائيات</h2>
+    <div class="card stat-grid">
+      <div class="stat-box"><div class="num">${s.currentStreak}</div><div class="lbl">أيام متواصلة</div></div>
+      <div class="stat-box"><div class="num">${s.maxStreak}</div><div class="lbl">أطول سلسلة</div></div>
+      <div class="stat-box"><div class="num">${s.totalQuranPages}</div><div class="lbl">صفحات قرآن</div></div>
+      <div class="stat-box"><div class="num">${s.totalAdhkar}</div><div class="lbl">أذكار</div></div>
+      <div class="stat-box"><div class="num">${s.totalPomodoro}</div><div class="lbl">جلسات مذاكرة</div></div>
+      <div class="stat-box"><div class="num">${s.totalSportDays}</div><div class="lbl">أيام رياضة</div></div>
+    </div>
+    <div class="card">
+      <p class="muted" style="font-size:13px; margin-bottom:8px;">آخر 30 يوم (${monthPct}% إنجاز كامل)</p>
+      <div style="display:flex; gap:2px; height:60px; align-items:flex-end;">${bars30}</div>
+    </div>
+    <div class="card">
+      <p class="muted" style="font-size:13px; margin-bottom:8px;">هدفي الأسبوعي</p>
+      <input type="text" placeholder="اكتب هدف الأسبوع..." value="${escapeHtml(weeklyGoal)}" oninput="setWeeklyGoal(this.value)">
+    </div>
+    <div class="card">
+      <div class="pillar-title"><span>⏱️</span><span class="display">مؤقت المذاكرة (بومودورو)</span></div>
+      <p class="pomo-mode">${pomo.mode==='work'?'وقت التركيز':'وقت الراحة'}</p>
+      <div class="pomo-circle"><span id="pomoTime">${formatTime(pomo.secondsLeft)}</span></div>
+      <div class="pomo-controls">
+        <button class="pomo-btn btn" onclick="pomoToggle()">${pomo.running?'إيقاف':'ابدأ'}</button>
+        <button class="pomo-btn secondary btn" onclick="pomoReset()">تصفير</button>
+      </div>
+    </div>
+  `;
+}
+
+function renderCalendar(){
+  const daysInMonth = new Date(calYear, calMonth+1, 0).getDate();
+  const firstWeekday = new Date(calYear, calMonth, 1).getDay();
+  let cells='';
+  for(let i=0;i<firstWeekday;i++) cells += `<div class="cal-day empty"></div>`;
+  const todayK = todayKey(new Date());
+  for(let day=1; day<=daysInMonth; day++){
+    const d = new Date(calYear, calMonth, day);
+    const k = todayKey(d);
+    const val = pillarsCompleted(allDays[k]);
+    const bg = val===0 ? 'rgba(128,128,128,0.08)' : val===TOTAL_PILLARS ? 'var(--green)' : 'var(--gold)';
+    const opacity = val===0 ? 1 : (0.35 + (val/TOTAL_PILLARS)*0.65);
+    cells += `<button class="cal-day btn ${k===todayK?'today-marker':''}" style="background:${bg}; opacity:${opacity};" onclick="jumpTo('${k}')">${day}</button>`;
+  }
+  return `
+    <h2 class="display" style="margin-top:4px;">التقويم</h2>
+    <div class="card">
+      <div class="row-between" style="margin-bottom:12px;">
+        <button class="nav-btn btn" onclick="calPrev()">‹</button>
+        <span>${MONTHS_AR[calMonth]} ${calYear}</span>
+        <button class="nav-btn btn" onclick="calNext()">›</button>
+      </div>
+      <div class="cal-grid" style="margin-bottom:6px;">${WEEKDAYS_AR.map(w=>`<div class="cal-weekday">${w.slice(0,3)}</div>`).join('')}</div>
+      <div class="cal-grid">${cells}</div>
+    </div>
+  `;
+}
+
+function renderAchievements(){
+  const s = aggregateStats();
+  const badgesHtml = BADGES.map(b=>{
+    const unlocked = b.test(s);
+    return `<div class="badge ${unlocked?'unlocked':''}"><span class="icon">${b.icon}</span><span class="title">${b.title}</span></div>`;
+  }).join('');
+  return `
+    <h2 class="display" style="margin-top:4px;">الإنجازات</h2>
+    <div class="card"><div class="badge-grid">${badgesHtml}</div></div>
+  `;
+}
+
+function renderSettings(){
+  const notifPerm = ('Notification' in window) ? Notification.permission : 'unsupported';
+  const remindersHtml = reminders.length===0 ? `<p class="muted" style="font-size:13px;">لا توجد تذكيرات بعد</p>` :
+    reminders.map(r=>`
+      <div class="reminder-row">
+        <span>${escapeHtml(r.label)} - ${String(r.hour).padStart(2,'0')}:${String(r.minute).padStart(2,'0')}</span>
+        <div style="display:flex; align-items:center; gap:10px;">
+          <button class="switch btn ${r.enabled?'on':''}" onclick="toggleReminder(${r.id})"><span class="knob"></span></button>
+          <button class="btn" onclick="deleteReminder(${r.id})" style="color:var(--danger);">✕</button>
+        </div>
+      </div>`).join('');
+
+  return `
+    <h2 class="display" style="margin-top:4px;">الإعدادات</h2>
+
+    <div class="card">
+      <div class="pillar-title"><span>🔔</span><span class="display">التذكيرات</span></div>
+      <p class="muted" style="font-size:12px; margin-bottom:10px;">تعمل التذكيرات وقت فتح التطبيق بالمتصفح. للتنبيه المضمون حتى لو التطبيق مغلق، استخدم منبهات جوالك مباشرة.</p>
+      ${notifPerm!=='granted' ? `<button class="settings-btn btn" onclick="requestNotifPermission()">تفعيل إشعارات المتصفح</button>` : ''}
+      <div class="add-row">
+        <input type="text" id="reminderLabel" placeholder="عنوان التذكير (مثلاً: وقت المذاكرة)">
+        <input type="time" id="reminderTime" style="max-width:110px;">
+        <button class="add-btn btn" onclick="addReminder()">+</button>
+      </div>
+      ${remindersHtml}
+    </div>
+
+    <div class="card">
+      <div class="pillar-title"><span>☁️</span><span class="display">النسخ الاحتياطي</span></div>
+      <button class="settings-btn btn" onclick="exportBackup()">تصدير نسخة احتياطية</button>
+      <label class="settings-btn btn" style="display:block;">
+        استرجاع نسخة احتياطية
+        <input type="file" accept=".json" onchange="importBackup(event)" style="display:none;">
+      </label>
+    </div>
+
+    <div class="card">
+      <div class="pillar-title"><span>⚠️</span><span class="display">منطقة الخطر</span></div>
+      <button class="settings-btn danger btn" onclick="resetAllData()">حذف كل البيانات نهائياً</button>
+    </div>
+  `;
+}
+
+const TABS = [
+  {id:'today', icon:'🌅', label:'اليوم'},
+  {id:'stats', icon:'📊', label:'إحصائيات'},
+  {id:'calendar', icon:'📅', label:'تقويم'},
+  {id:'achievements', icon:'🏆', label:'إنجازات'},
+  {id:'settings', icon:'⚙️', label:'إعدادات'},
+];
+function renderBottomNav(){
+  document.getElementById('bottomNav').innerHTML = TABS.map(t=>`
+    <button class="nav-item btn ${activeTab===t.id?'active':''}" onclick="setTab('${t.id}')">
+      <span class="icon">${t.icon}</span><span>${t.label}</span>
+    </button>`).join('');
+}
+
+function render(){
+  applyTheme();
+  let body='';
+  if(activeTab==='today') body = renderToday();
+  else if(activeTab==='stats') body = renderStats();
+  else if(activeTab==='calendar') body = renderCalendar();
+  else if(activeTab==='achievements') body = renderAchievements();
+  else if(activeTab==='settings') body = renderSettings();
+  document.getElementById('app').innerHTML = renderHeader() + body;
+  renderBottomNav();
+}
+
+/* ---------- splash ---------- */
+function initApp(){
+  document.getElementById('splash').style.display='none';
+  document.getElementById('app').style.display='block';
+  render();
+}
+if(loadJSON('rehlaty-welcomed', false)){
+  initApp();
+} else {
+  document.getElementById('splashBtn').addEventListener('click', ()=>{
+    saveJSON('rehlaty-welcomed', true);
+    initApp();
+  });
+}
+
+/* favicon */
+document.getElementById('favicon').href = 'data:image/svg+xml,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><rect width="100" height="100" rx="22" fill="%23161B2E"/><path d="M62 20a30 30 0 1 0 18 46A24 24 0 1 1 62 20Z" fill="%23C9963C"/></svg>');
+
+/* manifest (works fully when hosted over https, e.g. the published link) */
+try{
+  const iconSvg = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><rect width="100" height="100" rx="22" fill="%23161B2E"/><path d="M62 20a30 30 0 1 0 18 46A24 24 0 1 1 62 20Z" fill="%23C9963C"/></svg>';
+  const iconDataUri = 'data:image/svg+xml,' + encodeURIComponent(iconSvg);
+  const manifest = {
+    name:"رحلتي | My Journey", short_name:"رحلتي", start_url:".", display:"standalone",
+    background_color:"#161B2E", theme_color:"#161B2E",
+    icons:[{src:iconDataUri, sizes:"any", type:"image/svg+xml"}]
+  };
+  const blob = new Blob([JSON.stringify(manifest)], {type:'application/json'});
+  const url = URL.createObjectURL(blob);
+  const link = document.createElement('link'); link.rel='manifest'; link.href=url;
+  document.head.appendChild(link);
+}catch(e){}
+</script>
+</body>
+</html>
